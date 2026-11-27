@@ -361,4 +361,13 @@
 
   // pas na de ring: die haalt de inschuif-animatie van zijn eigen blokken af
   document.querySelectorAll('.rv').forEach((el) => (io ? io.observe(el) : el.classList.add('in')));
+
+  // Startpunt voor de portfolio-kaart op de website-site: ?start=waarde opent de pagina meteen bij de reviews
+  // (zelfde beeld als het stilstaande plaatje daar). Zonder ?start verandert er niets.
+  (function start() {
+    let id = null; try { id = new URLSearchParams(location.search).get('start'); } catch (e) {}
+    const el = id && /^[a-z-]+$/.test(id) ? $(id) : null; if (!el) return;
+    const go = () => { const h = document.documentElement, sb = h.style.scrollBehavior; h.style.scrollBehavior = 'auto'; scrollTo(0, el.getBoundingClientRect().top + scrollY - 218); h.style.scrollBehavior = sb; };
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(go, 80));
+  })();
 })();

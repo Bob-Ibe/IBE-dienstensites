@@ -2,7 +2,7 @@
 window.IBE_CONFIG = {
   // Plak hier je Calendly-link, bijvoorbeeld 'https://calendly.com/ibemotion/kennismaking-ai'.
   // Zolang dit leeg is, opent "Plan je call" WhatsApp met een kort bericht.
-  calendly: 'https://calendly.com/ibemotionmedia',
+  calendly: 'https://calendly.com/ibemotion/30min',
   // De VSL-video. Zet het mp4-bestand in assets/ en vul de naam in, bijv. 'assets/vsl.mp4',
   // of plak een YouTube- of Vimeo-link. Leeg = de nette placeholder.
   vsl: 'assets/vsl-1080.mp4',
