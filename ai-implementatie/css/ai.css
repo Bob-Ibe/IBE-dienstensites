@@ -649,3 +649,5 @@ footer img { width: 24px; }
   .tm b { font-size: 17px; }
   .tm span { font-size: 10px; letter-spacing: .1em; }
 }
+/* Kleinste telefoons: volledige namen blijven op één regel */
+@media (max-width: 350px) { .tm b { font-size: 15px; } .tm span { font-size: 9.5px; letter-spacing: .06em; } }
