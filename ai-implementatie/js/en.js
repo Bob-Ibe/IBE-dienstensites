@@ -172,6 +172,8 @@ window.IBE_EN = {
   'fq.6q': 'What if something changes later?',
   'fq.6a': 'Then we adjust it. You can always reach me for questions and small changes, and we agree on bigger additions up front at a fixed price. This technology moves fast. We stay in touch and keep you posted on what is new. If something changes that affects the systems we built for you, you will hear it from us.',
 
+  'tm.kicker': 'Team',
+  'tm.title': 'Who you work with.',
   'ct.title': 'Want to talk it through?',
   'ct.sub': 'Call me, send a message or book a call straight away. In 30 minutes you know how much time there is to win in your business.',
   'ct.call': 'Book your call',
