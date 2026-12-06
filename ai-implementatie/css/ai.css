@@ -640,14 +640,14 @@ footer img { width: 24px; }
 .tm b { display: block; font: 600 20px/1.2 var(--font-display); letter-spacing: -.01em; }
 .tm span { display: block; margin-top: 4px; font: 500 11.5px var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .tm b + span { margin-top: 7px; }
-/* Telefoon: Bob breed bovenaan, de twee builders naast elkaar eronder */
+/* Telefoon: drie even grote kaarten naast elkaar, opzij te vegen. De volgende kaart steekt alvast in beeld. */
 @media (max-width: 640px) {
-  .team { grid-template-columns: 1fr 1fr; gap: 14px; }
-  .tm:first-child { grid-column: 1 / -1; }
-  .tm img { border-radius: 14px; }
+  .team { display: flex; gap: 14px; max-width: none; margin: 0 -24px; padding: 0 24px 8px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-left: 24px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .team::-webkit-scrollbar { display: none; }
+  .team::after { content: ""; flex: 0 0 10px; }
+  .tm { flex: 0 0 72%; scroll-snap-align: start; }
+  .tm img { border-radius: 14px; box-shadow: none; }
   .tm figcaption { padding-top: 12px; }
   .tm b { font-size: 17px; }
   .tm span { font-size: 10px; letter-spacing: .1em; }
 }
-/* Kleinste telefoons: volledige namen blijven op één regel */
-@media (max-width: 350px) { .tm b { font-size: 15px; } .tm span { font-size: 9.5px; letter-spacing: .06em; } }
