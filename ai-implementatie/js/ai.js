@@ -71,7 +71,11 @@
   // Zonder beweging (reduced motion) of op een heel laag scherm blijft het een gewoon raster.
   (function ring() {
     const sec = $('wat'), pin = sec.querySelector('.ring-pin'), stage = $('ring'), cards = [...stage.querySelectorAll('.card')], n = cards.length;
-    if (reduce || !n || innerHeight < 560) return;
+    if (!n) return;
+    // Telefoon (7 dec): de ring hield de pagina ruim vier schermen vast en de blokken vielen half buiten beeld.
+    // Daarom op een smal scherm een rij blokken die je opzij veegt, met dezelfde teller en stipjes eronder.
+    if (matchMedia('(max-width: 760px)').matches) { swipe(); return; }
+    if (reduce || innerHeight < 560) return;
     sec.classList.add('ring-on');
     cards.forEach((el) => el.classList.remove('rv'));
     const dotsEl = $('ring-dots');
@@ -121,6 +125,33 @@
     addEventListener('resize', size);
     if (document.fonts) document.fonts.ready.then(size);
     size();
+
+    function swipe() {
+      sec.classList.add('ring-swipe');
+      cards.forEach((el) => el.classList.remove('rv'));
+      const row = stage.querySelector('.ring-cards'), dotsEl = $('ring-dots');
+      dotsEl.innerHTML = cards.map(() => '<i></i>').join('');
+      const dots = [...dotsEl.children];
+      let cur = -1, ticking = false;
+      const center = (el) => el.offsetLeft + el.offsetWidth / 2;
+      function upd() {
+        ticking = false;
+        const mid = row.scrollLeft + row.clientWidth / 2;
+        let best = 0;
+        cards.forEach((el, i) => { if (Math.abs(center(el) - mid) < Math.abs(center(cards[best]) - mid)) best = i; });
+        if (best === cur) return;
+        cur = best;
+        $('ring-n').textContent = String(best + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0');
+        dots.forEach((dt, i) => dt.classList.toggle('on', i === best));
+        cards.forEach((el, i) => el.classList.toggle('front', i === best));
+      }
+      row.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
+      dotsEl.addEventListener('click', (e) => {
+        const i = dots.indexOf(e.target); if (i < 0) return;
+        row.scrollTo({ left: center(cards[i]) - row.clientWidth / 2, behavior: reduce ? 'auto' : 'smooth' });
+      });
+      upd();
+    }
   })();
 
   /* ---------- branches met dashboard ---------- */

@@ -443,6 +443,17 @@ footer img { width: 24px; }
 .ring-dots i { width: 7px; height: 7px; border-radius: 2px; background: var(--line-2); cursor: pointer; transition: background .25s, transform .25s; }
 .ring-dots i.on { background: var(--accent); transform: scale(1.35); }
 
+/* Telefoon (7 dec): geen draaiende ring, maar een rij blokken die je opzij veegt; het volgende blok steekt een stukje uit */
+.ring-swipe .ring-cards { display: flex; gap: 12px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin: 0 -16px; padding: 6px 16px 22px; scroll-padding: 0 16px; }
+.ring-swipe .ring-cards::-webkit-scrollbar { display: none; }
+.ring-swipe .ring-cards .card { flex: 0 0 84%; scroll-snap-align: center; scroll-snap-stop: always; margin: 0; }
+.ring-swipe .ring-cards .card:hover { transform: none; }
+.ring-swipe .ring-cards .card.front { border-color: rgba(var(--accent-rgb), .45); }
+.ring-swipe .ring-cards .card.hq.front { border-color: var(--accent); }
+.ring-swipe .ring-meta { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 4px; }
+.ring-swipe .ring-dots { gap: 0; }
+.ring-swipe .ring-dots i { width: 7px; height: 7px; margin: 0; border: 6px solid transparent; background-clip: padding-box; box-sizing: content-box; }
+
 /* branches: HQ-blok */
 .br-hq { display: grid; grid-template-columns: 38px 1fr; gap: 14px; margin-top: 18px; padding: 16px 18px; border-radius: 14px; background: var(--ink); color: #eceef3; }
 .br-hq b { display: block; font: 600 15px var(--font-display); margin-bottom: 4px; }
