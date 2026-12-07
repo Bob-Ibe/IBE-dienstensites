@@ -8,7 +8,7 @@ window.IBE_CONFIG = {
   vsl: 'assets/vsl-1080-v3.mp4',
   vslMobiel: 'assets/vsl-720-v3.mp4', // kleinere versie voor telefoon en tablet
   vslPoster: 'assets/vsl-poster.jpg', // stilstaand beeld uit de video; assets/vsl-poster-640.jpg is de telefoonversie
-  vslThumb: 'leeuw', // 'leeuw' = de rode dot-leeuw die morpht als thumbnail; leeg = het stilstaande beeld hierboven
+  vslThumb: 'zwart', // 'zwart' = zwart vlak met rode afspeelknop als thumbnail; leeg = het stilstaande beeld hierboven
   vslLength: '1:15',
   phone: '06 55 11 60 82',
   tel: '+31655116082',

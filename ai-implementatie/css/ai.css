@@ -101,20 +101,17 @@ a { color: inherit; }
 .vsl.has-poster .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); transition: scale .2s; } /* alleen het vergroten animeert, niet het centreren bij het laden */
 .vsl.has-poster .play:hover { transform: translate(-50%, -50%); scale: 1.06; }
 .vsl.has-poster .corner { color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
-/* Thumbnail met de rode dot-leeuw (7 dec): kleine leeuw in het midden, daaronder een duidelijke rode knop en de titel */
-.vsl.has-morph { cursor: pointer; }
-.vsl.has-morph canvas#vsl-dots { display: none; }
-.vsl .vsl-morph { position: relative; height: 40%; aspect-ratio: 1; flex: none; pointer-events: none; }
-.vsl .vsl-morph canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 1; }
-.vsl .vsl-morph::before { content: ""; position: absolute; inset: 6%; border-radius: 50%; background: radial-gradient(closest-side, rgba(var(--accent-rgb), .22), transparent); }
-.vsl.has-morph .vsl-in { background: radial-gradient(closest-side, rgba(13,15,20,.4), rgba(13,15,20,0)); justify-content: center; align-items: center; text-align: center; padding: 24px; gap: 14px; }
-.vsl.has-morph .play { width: auto; height: 56px; border-radius: 999px; padding: 0 26px 0 20px; display: inline-flex; align-items: center; gap: 12px; color: #fff; font: 600 16px var(--font-display); white-space: nowrap; flex: none; animation: vsl-puls 2.2s ease-out infinite; }
-.vsl.has-morph .play svg { width: 22px; height: 22px; margin: 0; flex: none; }
-.vsl.has-morph .play:hover { transform: scale(1.05); }
-.vsl.has-morph b { max-width: 30em; font-size: 17px; color: #eceef3; text-wrap: balance; }
-.vsl.has-morph small { display: none; } /* de lengte staat al op de knop */
+/* Thumbnail zwart (7 dec): rode afspeelknop in het midden, titel onderaan gecentreerd */
+.vsl.has-plain { cursor: pointer; }
+.vsl.has-plain canvas#vsl-dots { display: none; }
+.vsl.has-plain .vsl-in { background: none; justify-content: center; align-items: center; text-align: center; padding: 24px; }
+.vsl.has-plain .play { width: auto; height: 56px; border-radius: 999px; padding: 0 26px 0 20px; display: inline-flex; align-items: center; gap: 12px; color: #fff; font: 600 16px var(--font-display); white-space: nowrap; flex: none; animation: vsl-puls 2.2s ease-out infinite; }
+.vsl.has-plain .play svg { width: 22px; height: 22px; margin: 0; flex: none; }
+.vsl.has-plain .play:hover { transform: scale(1.05); }
+.vsl.has-plain b { position: absolute; left: 50%; bottom: 34px; transform: translateX(-50%); width: min(30em, calc(100% - 48px)); font-size: 17px; line-height: 1.5; letter-spacing: .01em; color: #eceef3; text-wrap: balance; }
+.vsl.has-plain small { display: none; } /* de lengte staat al op de knop */
 @keyframes vsl-puls { 0% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), .55), 0 0 34px rgba(var(--accent-rgb), .55); } 70% { box-shadow: 0 0 0 16px rgba(var(--accent-rgb), 0), 0 0 34px rgba(var(--accent-rgb), .55); } 100% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0), 0 0 34px rgba(var(--accent-rgb), .55); } }
-@media (prefers-reduced-motion: reduce) { .vsl.has-morph .play { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .vsl.has-plain .play { animation: none; } }
 .vsl video, .vsl iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
 .trust { display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; margin-top: 30px; color: var(--text-2); font-size: 14.5px; }
 .trust span { display: flex; align-items: center; gap: 8px; }
@@ -677,16 +674,16 @@ footer img { width: 24px; }
   .tm span { font-size: 10px; letter-spacing: .1em; }
 }
 
-/* Telefoon: leeuw-thumbnail compacter, knop blijft groot genoeg voor de duim */
+/* Telefoon: knop blijft groot genoeg voor de duim, titel kleiner onderaan */
 @media (max-width: 560px) {
-  .vsl .vsl-morph { height: 38%; }
-  .vsl.has-morph .vsl-in { padding: 10px 12px; gap: 8px; }
-  .vsl.has-morph .play, .vsl.has-morph .play:hover { height: 42px; padding: 0 18px 0 14px; gap: 8px; font-size: 14px; }
-  .vsl.has-morph .play svg { width: 16px; height: 16px; }
-  .vsl.has-morph b { font-size: 12.5px; line-height: 1.3; }
+  .vsl.has-plain .vsl-in { padding: 10px 12px; }
+  .vsl.has-plain .play, .vsl.has-plain .play:hover { height: 42px; padding: 0 18px 0 14px; gap: 8px; font-size: 14px; transform: none; }
+  .vsl.has-plain .play svg { width: 16px; height: 16px; }
+  .vsl.has-plain b { bottom: 14px; width: calc(100% - 28px); font-size: 12.5px; line-height: 1.45; }
+  .vsl.has-plain .vsl-in { padding-bottom: 46px; } /* knop iets boven het midden, vrij van de titel */
 }
-/* Kleine telefoon: de titel past er niet meer naast leeuw en knop, de knop zegt het al */
+/* Kleine telefoon: titel over drie regels, knop iets hoger zodat er lucht tussen blijft */
 @media (max-width: 360px) {
-  .vsl.has-morph b { display: none; }
-  .vsl .vsl-morph { height: 44%; }
+  .vsl.has-plain .vsl-in { padding-bottom: 64px; }
+  .vsl.has-plain b { bottom: 10px; font-size: 11.5px; }
 }

@@ -15,7 +15,7 @@
 
   if (window.IBEDots) {
     IBEDots($('hero-dots'), { theme: 'light', gap: 22 });
-    if (!c.vslPoster && c.vslThumb !== 'leeuw') IBEDots($('vsl-dots'), { theme: 'dark', lion: { x: 0.5, y: 0.5, size: 0.86 } }); // met een video staat daar het stilstaande beeld
+    if (!c.vslPoster && !c.vslThumb) IBEDots($('vsl-dots'), { theme: 'dark', lion: { x: 0.5, y: 0.5, size: 0.86 } }); // met een video staat daar het stilstaande beeld
   }
   // AI-site: zandloper (tijd) en een netwerk van tools
   if (window.IBEMorph) IBEMorph($('hero-morph'), { theme: 'light', shapes: ['leeuw', 'zandloper', 'kubus-persoon', 'puzzel', 'netwerk'] }); // zonder woorden eronder: rustiger
@@ -354,23 +354,18 @@
   $('vsl-len').textContent = 'Video · ' + (c.vslLength || '3 min');
   const touch = matchMedia('(pointer: coarse)').matches;
   if (c.vsl) $('vsl-sub').textContent = (touch ? T('Tik om af te spelen', 'Tap to play') : T('Klik om af te spelen', 'Click to play')) + (c.vslLength ? ' · ' + c.vslLength : '');
-  if (c.vslThumb === 'leeuw' && window.IBEMorph) {
-    // Thumbnail (7 dec): de rode dot-leeuw, klein in het midden, met een duidelijke rode afspeelknop eronder. Klik ergens in het vak = afspelen.
-    const box = $('vsl'), host = document.createElement('div');
-    host.className = 'vsl-morph'; host.setAttribute('aria-hidden', 'true');
-    box.querySelector('.vsl-in').prepend(host); // leeuw, knop en titel onder elkaar in het midden
-    box.classList.add('has-morph');
+  if (c.vslThumb === 'zwart') {
+    // Thumbnail (7 dec): zwart vlak met een rode afspeelknop in het midden en de titel onderaan. Klik ergens in het vak = afspelen.
+    const box = $('vsl');
+    box.classList.add('has-plain');
     box.querySelector('.vsl-poster').remove(); // de foto niet laden
-    IBEMorph(host, { theme: 'dark', shapes: ['leeuw'], hold: 1e9 }); // alleen de leeuw, die golft maar morpht niet naar andere vormen
-    const play = $('vsl-play');
-    play.insertAdjacentHTML('beforeend', '<span>' + T('Bekijk de video', 'Watch the video') + (c.vslLength ? ' · ' + c.vslLength : '') + '</span>');
+    $('vsl-play').insertAdjacentHTML('beforeend', '<span>' + T('Bekijk de video', 'Watch the video') + (c.vslLength ? ' · ' + c.vslLength : '') + '</span>');
     box.addEventListener('click', (e) => { if (!box.querySelector('video, iframe') && !e.target.closest('.play')) $('vsl-play').click(); });
   } else if (c.vslPoster) { $('vsl').classList.add('has-poster'); $('vsl').querySelector('.vsl-poster').hidden = false; }
   $('vsl-play').onclick = () => {
     const box = $('vsl');
     if (!c.vsl) { location.hash = '#contact'; return; }
     if (box.querySelector('video, iframe')) return;
-    const morph = box.querySelector('.vsl-morph'); if (morph) morph.remove(); // de leeuw stopt zodra de video speelt
     const src = c.vslMobiel && matchMedia('(max-width: 820px)').matches ? c.vslMobiel : c.vsl;
     const yt = c.vsl.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/), vm = c.vsl.match(/vimeo\.com\/(\d+)/);
     if (yt) box.insertAdjacentHTML('beforeend', `<iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&rel=0" allow="autoplay; fullscreen" allowfullscreen title="Video"></iframe>`);
@@ -380,7 +375,7 @@
       const v = document.createElement('video');
       v.controls = true; v.playsInline = true; v.preload = 'auto';
       v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
-      if (c.vslPoster && c.vslThumb !== 'leeuw') v.poster = c.vslPoster;
+      if (c.vslPoster && !c.vslThumb) v.poster = c.vslPoster;
       v.src = src;
       box.appendChild(v);
       const p = v.play();
