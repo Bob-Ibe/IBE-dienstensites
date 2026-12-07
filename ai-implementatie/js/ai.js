@@ -355,13 +355,15 @@
   const touch = matchMedia('(pointer: coarse)').matches;
   if (c.vsl) $('vsl-sub').textContent = (touch ? T('Tik om af te spelen', 'Tap to play') : T('Klik om af te spelen', 'Click to play')) + (c.vslLength ? ' · ' + c.vslLength : '');
   if (c.vslThumb === 'leeuw' && window.IBEMorph) {
-    // Thumbnail (7 dec): de rode dot-leeuw die morpht, zoals bovenaan de pagina, zonder woorden. Klik ergens in het vak = afspelen.
+    // Thumbnail (7 dec): de rode dot-leeuw, klein in het midden, met een duidelijke rode afspeelknop eronder. Klik ergens in het vak = afspelen.
     const box = $('vsl'), host = document.createElement('div');
     host.className = 'vsl-morph'; host.setAttribute('aria-hidden', 'true');
-    box.insertBefore(host, box.querySelector('.vsl-in'));
+    box.querySelector('.vsl-in').prepend(host); // leeuw, knop en titel onder elkaar in het midden
     box.classList.add('has-morph');
     box.querySelector('.vsl-poster').remove(); // de foto niet laden
-    IBEMorph(host, { theme: 'dark', shapes: ['leeuw', 'zandloper', 'kubus-persoon', 'puzzel', 'netwerk'] });
+    IBEMorph(host, { theme: 'dark', shapes: ['leeuw'], hold: 1e9 }); // alleen de leeuw, die golft maar morpht niet naar andere vormen
+    const play = $('vsl-play');
+    play.insertAdjacentHTML('beforeend', '<span>' + T('Bekijk de video', 'Watch the video') + (c.vslLength ? ' · ' + c.vslLength : '') + '</span>');
     box.addEventListener('click', (e) => { if (!box.querySelector('video, iframe') && !e.target.closest('.play')) $('vsl-play').click(); });
   } else if (c.vslPoster) { $('vsl').classList.add('has-poster'); $('vsl').querySelector('.vsl-poster').hidden = false; }
   $('vsl-play').onclick = () => {
