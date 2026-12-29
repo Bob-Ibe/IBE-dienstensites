@@ -72,22 +72,26 @@
   (function ring() {
     const sec = $('wat'), pin = sec.querySelector('.ring-pin'), stage = $('ring'), cards = [...stage.querySelectorAll('.card')], n = cards.length;
     if (!n) return;
-    // Telefoon (7 dec): de ring hield de pagina ruim vier schermen vast en de blokken vielen half buiten beeld.
-    // Daarom op een smal scherm een rij blokken die je opzij veegt, met dezelfde teller en stipjes eronder.
-    if (matchMedia('(max-width: 760px)').matches) { swipe(); return; }
-    if (reduce || innerHeight < 560) return;
+    // Telefoon (29 dec): dezelfde draaiende ring, maar korter: hij houdt de pagina ongeveer anderhalf scherm vast in plaats van ruim vier.
+    // Opzij vegen kan ook. Bij minder beweging of een heel laag scherm: een rij blokken die je opzij veegt.
+    const tel = matchMedia('(max-width: 760px)').matches;
+    if (tel && (reduce || innerHeight < 500)) { swipe(); return; }
+    if (reduce || (!tel && innerHeight < 560)) return;
     sec.classList.add('ring-on');
+    if (tel) sec.classList.add('ring-tel');
     cards.forEach((el) => el.classList.remove('rv'));
     const dotsEl = $('ring-dots');
     dotsEl.innerHTML = cards.map(() => '<i></i>').join('');
     const dots = [...dotsEl.children], STEP = 360 / n;
     let R = 0, top = 0, len = 1, cur = -1, ticking = false;
+    // op telefoon telt de menubalk mee: de ring staat al stil vanaf 68 px onder de rand, anders loopt de teller een half blok achter
+    function meet() { top = sec.getBoundingClientRect().top + scrollY - (tel ? 68 : 0); }
     function size() {
-      const vh = innerHeight;
-      sec.style.height = Math.round(vh + (n - 1) * vh * 0.42 + vh * 0.3) + 'px';
+      const vh = tel ? pin.offsetHeight + 68 : innerHeight; // telefoon: vaste maat, ook als de adresbalk in- of uitschuift
+      sec.style.height = Math.round(vh + (n - 1) * vh * (tel ? 0.15 : 0.42) + vh * (tel ? 0.1 : 0.3)) + 'px';
       // op een smal scherm een wijdere ring, zodat de blokken ernaast half buiten beeld vallen in plaats van over het voorste heen
       R = clamp(Math.max(stage.clientWidth * 0.36, cards[0].offsetWidth * 0.72), 140, 520);
-      top = sec.getBoundingClientRect().top + scrollY;
+      meet();
       len = Math.max(1, sec.offsetHeight - pin.offsetHeight);
       draw();
     }
@@ -102,10 +106,11 @@
         const front = (Math.cos(a) + 1) / 2;          // 1 = voor, 0 = achter
         const vis = clamp(4.6 - Math.abs(d));           // verder dan een halve slag weg: nog niet of niet meer in beeld
         // schuin van boven bekeken: wat achter zit staat hoger, en elke slag zakt de spiraal een stukje (de draaikolk)
-        const x = Math.sin(a) * R * 1.12, z = (Math.cos(a) - 1) * R * 1.1, y = d * 30 - (1 - front) * R * 0.32;
-        el.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateY(${(Math.sin(a) * 38).toFixed(2)}deg) rotateZ(${(d * -3.5).toFixed(2)}deg)`;
+        // telefoon: de ring ligt vlakker, zodat de blokken achterin niet over de titel vallen
+        const x = Math.sin(a) * R * 1.12, z = (Math.cos(a) - 1) * R * 1.1, y = tel ? d * 6 - (1 - front) * R * 0.1 : d * 30 - (1 - front) * R * 0.32;
+        el.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateY(${(Math.sin(a) * 38).toFixed(2)}deg) rotateZ(${(d * (tel ? -1.5 : -3.5)).toFixed(2)}deg)`;
         el.style.opacity = (vis * (0.16 + 0.84 * Math.pow(front, 1.6))).toFixed(3);
-        el.style.filter = front > 0.995 ? 'none' : `blur(${((1 - front) * 5).toFixed(1)}px)`;
+        if (!tel) el.style.filter = front > 0.995 ? 'none' : `blur(${((1 - front) * 5).toFixed(1)}px)`;
         el.style.zIndex = Math.round(front * 100);
         el.style.pointerEvents = front > 0.9 ? 'auto' : 'none';
       });
@@ -117,12 +122,23 @@
         cards.forEach((el, i) => el.classList.toggle('front', i === now));
       }
     }
-    dotsEl.addEventListener('click', (e) => {
-      const i = dots.indexOf(e.target); if (i < 0) return;
-      scrollTo({ top: top + (len * (i + 0.25)) / (n - 0.5), behavior: 'smooth' });
-    });
+    const goTo = (i) => scrollTo({ top: top + (len * (i + 0.25)) / (n - 0.5), behavior: 'smooth' });
+    dotsEl.addEventListener('click', (e) => { const i = dots.indexOf(e.target); if (i >= 0) goTo(i); });
+    if (tel) {
+      // opzij vegen: een blok verder of terug
+      let sx = null, sy = 0;
+      stage.addEventListener('touchstart', (e) => { sx = e.touches.length === 1 ? e.touches[0].clientX : null; sy = e.touches[0].clientY; }, { passive: true });
+      stage.addEventListener('touchend', (e) => {
+        if (sx === null) return;
+        const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+        if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.4) goTo(clamp(cur + (dx < 0 ? 1 : -1), 0, n - 1));
+      }, { passive: true });
+    }
     addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(draw); } }, { passive: true });
-    addEventListener('resize', size);
+    let breed = innerWidth;
+    addEventListener('resize', () => { if (tel && innerWidth === breed) return; breed = innerWidth; size(); }); // telefoon: niet verspringen als de adresbalk verdwijnt
+    addEventListener('load', size);
+    if (tel && window.ResizeObserver) new ResizeObserver(() => { meet(); draw(); }).observe(document.body); // iets erboven werd hoger of lager
     if (document.fonts) document.fonts.ready.then(size);
     size();
 
