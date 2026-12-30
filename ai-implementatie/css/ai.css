@@ -101,17 +101,18 @@ a { color: inherit; }
 .vsl.has-poster .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); transition: scale .2s; } /* alleen het vergroten animeert, niet het centreren bij het laden */
 .vsl.has-poster .play:hover { transform: translate(-50%, -50%); scale: 1.06; }
 .vsl.has-poster .corner { color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
-/* Thumbnail zwart (7 dec): rode afspeelknop in het midden, titel onderaan gecentreerd */
+/* Thumbnail zwart (30 dec): alleen een rode driehoek in het midden, zonder cirkel, met een pulserende gloed; titel onderaan gecentreerd */
 .vsl.has-plain { cursor: pointer; }
 .vsl.has-plain canvas#vsl-dots { display: none; }
-.vsl.has-plain .vsl-in { background: none; justify-content: center; align-items: center; text-align: center; padding: 24px; }
-.vsl.has-plain .play { width: auto; height: 56px; border-radius: 999px; padding: 0 26px 0 20px; display: inline-flex; align-items: center; gap: 12px; color: #fff; font: 600 16px var(--font-display); white-space: nowrap; flex: none; animation: vsl-puls 2.2s ease-out infinite; }
-.vsl.has-plain .play svg { width: 22px; height: 22px; margin: 0; flex: none; }
+.vsl.has-plain .vsl-in { background: none; padding: 0; }
+.vsl.has-plain .play { position: absolute; left: 50%; top: 50%; width: 92px; height: 92px; margin: -46px 0 0 -46px; background: none; border-radius: 0; box-shadow: none; animation: vsl-puls 2.6s ease-in-out infinite; }
+.vsl.has-plain .play svg { width: 100%; height: 100%; margin: 0; overflow: visible; }
+.vsl.has-plain .play path { fill: var(--accent); stroke: var(--accent); stroke-width: 1.6; stroke-linejoin: round; } /* licht afgeronde hoeken */
 .vsl.has-plain .play:hover { transform: scale(1.05); }
 .vsl.has-plain b { position: absolute; left: 50%; bottom: 34px; transform: translateX(-50%); width: min(30em, calc(100% - 48px)); font-size: 17px; line-height: 1.5; letter-spacing: .01em; color: #eceef3; text-wrap: balance; }
-.vsl.has-plain small { display: none; } /* de lengte staat al op de knop */
-@keyframes vsl-puls { 0% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), .55), 0 0 34px rgba(var(--accent-rgb), .55); } 70% { box-shadow: 0 0 0 16px rgba(var(--accent-rgb), 0), 0 0 34px rgba(var(--accent-rgb), .55); } 100% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0), 0 0 34px rgba(var(--accent-rgb), .55); } }
-@media (prefers-reduced-motion: reduce) { .vsl.has-plain .play { animation: none; } }
+.vsl.has-plain small { display: none; } /* de lengte staat rechtsboven */
+@keyframes vsl-puls { 0%, 100% { filter: drop-shadow(0 0 8px rgba(var(--accent-rgb), .4)); } 50% { filter: drop-shadow(0 0 24px rgba(var(--accent-rgb), .95)); } } /* de gloed volgt de vorm van de driehoek */
+@media (prefers-reduced-motion: reduce) { .vsl.has-plain .play { animation: none; filter: drop-shadow(0 0 14px rgba(var(--accent-rgb), .6)); } }
 .vsl video, .vsl iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
 .trust { display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; margin-top: 30px; color: var(--text-2); font-size: 14.5px; }
 .trust span { display: flex; align-items: center; gap: 8px; }
@@ -690,16 +691,13 @@ footer img { width: 24px; }
   .tm span { font-size: 10px; letter-spacing: .1em; }
 }
 
-/* Telefoon: knop blijft groot genoeg voor de duim, titel kleiner onderaan */
+/* Telefoon: kleinere driehoek, nog steeds precies in het midden, titel kleiner onderaan */
 @media (max-width: 560px) {
-  .vsl.has-plain .vsl-in { padding: 10px 12px; }
-  .vsl.has-plain .play, .vsl.has-plain .play:hover { height: 42px; padding: 0 18px 0 14px; gap: 8px; font-size: 14px; transform: none; }
-  .vsl.has-plain .play svg { width: 16px; height: 16px; }
-  .vsl.has-plain b { bottom: 14px; width: calc(100% - 28px); font-size: 12.5px; line-height: 1.45; }
-  .vsl.has-plain .vsl-in { padding-bottom: 46px; } /* knop iets boven het midden, vrij van de titel */
+  .vsl.has-plain .play { width: 62px; height: 62px; margin: -31px 0 0 -31px; }
+  .vsl.has-plain .play svg { width: 100%; height: 100%; margin: 0; }
+  .vsl.has-plain b { bottom: 12px; width: calc(100% - 28px); font-size: 12.5px; line-height: 1.4; }
 }
-/* Kleine telefoon: titel over drie regels, knop iets hoger zodat er lucht tussen blijft */
 @media (max-width: 360px) {
-  .vsl.has-plain .vsl-in { padding-bottom: 64px; }
-  .vsl.has-plain b { bottom: 10px; font-size: 11.5px; }
+  .vsl.has-plain .play { width: 54px; height: 54px; margin: -27px 0 0 -27px; }
+  .vsl.has-plain b { bottom: 9px; font-size: 11.5px; }
 }

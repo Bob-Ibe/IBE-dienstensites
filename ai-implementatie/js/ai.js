@@ -374,7 +374,6 @@
     // Thumbnail (7 dec): zwart vlak met een rode afspeelknop in het midden en de titel onderaan. Klik ergens in het vak = afspelen.
     const box = $('vsl');
     box.classList.add('has-plain');
-    $('vsl-play').insertAdjacentHTML('beforeend', '<span>' + T('Bekijk de video', 'Watch the video') + (c.vslLength ? ' · ' + c.vslLength : '') + '</span>');
     box.addEventListener('click', (e) => { if (!box.querySelector('video, iframe') && !e.target.closest('.play')) $('vsl-play').click(); });
   } else if (c.vslPoster) { $('vsl').classList.add('has-poster');
     // de foto staat bewust niet in de HTML: apps pakten hem anders als voorbeeld bij een gedeelde link
